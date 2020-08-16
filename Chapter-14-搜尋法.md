@@ -72,17 +72,17 @@
 7. [完美雜湊函數]() : 若**任兩項資料的鍵值**，以雜湊函數計算出來的位址皆不相同
 
 ### 雜湊函數[不用管計算而是要知道特性]
-1. 中間平方法 ( Mid - square ) : 將Key平方後，取出中間某些位元來當作資料儲存位址。
+1. **中間平方法 ( Mid - square )** : 將Key平方後，取出中間某些位元來當作資料儲存位址。
 
-2. 折疊法 ( Folding ) : 將Key分為數段，除了最後一段外，其餘各段皆須等長，然後將每一段相加，即可得到其所對應的位址。
+2. **折疊法 ( Folding )** : 將Key分為數段，除了最後一段外，其餘各段皆須等長，然後將每一段相加，即可得到其所對應的位址。
 * 相加的時候，有兩種方式：
     1. 位移折疊 ( Shift Folding ) : 將各段資料直接相加。
     2. 邊界折疊 ( Folding at the boundaries ) : 將奇數位段或偶數位段反轉後相加。
 
-3. 除法 ( Division ) : 利用Mod運算，將Key除以雜湊表的大小M，取其餘數當做索引。這個位址介於 0 ~ M-1 之間。
+3. **除法 ( Division )** : 利用Mod運算，將Key除以雜湊表的大小M，取其餘數當做索引。這個位址介於 0 ~ M-1 之間。
 * 使用除法時，一般建議利用[質數會有較佳的效果。即 H( X ) = X mod M]()
 
-4. 數字分析法 ( Digit Analysis ) : [已經事先知道會出現的Key值]()
+4. **數字分析法 ( Digit Analysis )** : [已經事先知道會出現的Key值]()
     1. 觀察數字分析法：利用**觀察法，將Key分佈不平均的數字刪除，其餘保留為Hash位址**。
     
     2. 統計數字分析法：利用**統計方法分析鍵值各位數**的分析情形，求出Hash位址。
@@ -93,14 +93,14 @@
 
 ## 碰撞解決或滿溢處理(Overflow Handling, Collision Resolution)
 ### 開放定址法 : 搜尋主要區域中開放(未被佔據)的位址並放置新記錄
-1. Linear Probing : [繼續檢查下一個Bucket直到為空Bucket，若已檢查到最後一個Bucket則循環從Table最開頭檢查;已搜尋完一圈為止，表示雜湊表滿]()
+1. **Linear Probing** : [繼續檢查下一個Bucket直到為空Bucket，若已檢查到最後一個Bucket則循環從Table最開頭檢查;已搜尋完一圈為止，表示雜湊表滿]()
     * [考題](https://yamol.tw/tfulltext-mod+100%E7%9A%84hash+function.htm)
 
-2. Quadratic Probing : 平方探索
+2. **Quadratic Probing : 平方探索**
 
-3. Quadratic Residue : 平方餘數
+3. **Quadratic Residue : 平方餘數**
 
-4. Random Probing : 隨機探索
+4. **Random Probing : 隨機探索**
 
 ### 獨立串列(Separate Chaining) : 碰撞發生，以Link list方式串連在同一Bucket中，鏈結新記錄
 
