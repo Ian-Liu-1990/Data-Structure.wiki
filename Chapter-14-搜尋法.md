@@ -83,6 +83,31 @@
 * 使用除法時，一般建議利用[質數會有較佳的效果。即 H( X ) = X mod M]()
 
 4. 數字分析法 ( Digit Analysis ) : [已經事先知道會出現的Key值]()
-1. 觀察數字分析法：利用**觀察法，將Key分佈不平均的數字刪除，其餘保留為Hash位址**。
-2. 統計數字分析法：利用**統計方法分析鍵值各位數**的分析情形，求出Hash位址。
+    1. 觀察數字分析法：利用**觀察法，將Key分佈不平均的數字刪除，其餘保留為Hash位址**。
+    
+    2. 統計數字分析法：利用**統計方法分析鍵值各位數**的分析情形，求出Hash位址。
 
+* **[檔案結構的雜湊檔-方法不同](https://github.com/Ian-Liu-1990/Computer-Arch-OS/wiki/%E6%AA%94%E6%A1%88%E7%B3%BB%E7%B5%B1#2-%E9%9B%9C%E6%B9%8A%E6%96%B9%E6%B3%95hash-method)**
+
+----------------------------------
+
+## 碰撞解決或滿溢處理(Overflow Handling, Collision Resolution)
+### 開放定址法 : 搜尋主要區域中開放(未被佔據)的位址並放置新記錄
+1. Linear Probing : [繼續檢查下一個Bucket直到為空Bucket，若已檢查到最後一個Bucket則循環從Table最開頭檢查;已搜尋完一圈為止，表示雜湊表滿]()
+    * [考題](https://yamol.tw/tfulltext-mod+100%E7%9A%84hash+function.htm)
+
+2. Quadratic Probing : 平方探索
+
+3. Quadratic Residue : 平方餘數
+
+4. Random Probing : 隨機探索
+
+### 獨立串列(Separate Chaining) : 碰撞發生，以Link list方式串連在同一Bucket中，鏈結新記錄
+
+-------------------------------
+
+* [線性搜尋問題]()
+
+* [91高考3級]()
+
+* [95高考3級]()
