@@ -105,7 +105,7 @@
 
 4. **隨機探索(Random Probing)或重複探索(Rehashing)** : 前者任意排列，後者設置好一套雜湊函數，當溢位發生**依序使用函數**
 
-### 獨立串列(Separate Chaining) : 碰撞發生，以Link list方式串連在同一Bucket中，鏈結新記錄
+### 獨立串列(Separate Chaining) : 碰撞發生，以Link list方式串連在同一Bucket中，使每一個Bucket各自有一個鏈結新記錄
 
 -------------------------------
 
