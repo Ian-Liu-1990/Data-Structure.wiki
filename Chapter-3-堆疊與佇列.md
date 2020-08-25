@@ -31,8 +31,6 @@ int pop(int a[], int *top)
 ```
 --------------------
 ## ２. 佇列: LIFO，插入與刪除非同一邊
-* [**全域變數**]()宣告 : 
-
 ### [**佇列Front與Rear的３種狀態關係，請看手寫筆記**，稍微複雜]()
 1. [**Rear == Front**]() : 佇列為空(Empty)
 
@@ -43,6 +41,7 @@ int pop(int a[], int *top)
 
 3. [**Rear != Max - 1**]() : [Front不管指向哪裡，**Rear之後都還有空位，還可以向後增加**]()
 
+* [**全域變數**]()宣告 : 
 ```c
 const int N = 100
 int q[N];
@@ -78,18 +77,33 @@ int IsQFull(){
 3. 插入Enqueue
 ```c
 int Enqueue(int d){
-   if (IsFull == )
+   if (rear == Max - 1)
+        if (QueueMove() == -1) //-1全滿，移動失敗，1尚有空間，移動成功
+            return -1
+   q[++rear] = x;
 }
 ```
 
 4. 刪除Dequeue
 ```c
+int Dequeue(){
+   if(IsQEmpty){
+     front = rear = -1;
+     return -1;
+   }
+   return q[++front] 
+}
 ```
 
-5. 印出頭Q
+5. Queue向前移動
 ```c
-```
-
-6. Queue向前移動
-```c
+int  QueueMove(){
+   int i;
+   if(front ==-1)
+      return -1 // 全滿，無法移動
+   for(i = front + 1; i <= rear; i++)
+        q[i - front - 1] = q[i]; // 由後往前移動
+   rear = rear - front -1; // 移動完rear的位置；rear = 9, front = 5, [0~4]空著，["6"~9]使用中
+   front = -1; // 移動完front回到+1 !!!!!
+}
 ```
