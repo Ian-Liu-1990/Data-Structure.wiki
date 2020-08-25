@@ -1,5 +1,5 @@
 ## １. 佇列: LIFO，插入與刪除非同一邊
-### [**佇列Front與Rear的３種狀態關係，請看手寫筆記**，稍微複雜]()
+### [**佇列Front(已經被Pop出去)與Rear(準備Push近來)的３種狀態關係，請看手寫筆記**，稍微複雜]()
 1. [**Rear == Front**]() : 佇列為空(Empty)
 
 2. [**Rear == Max - 1** : Front的２種狀態]()
@@ -77,3 +77,53 @@ int  QueueMove(){
 ```
 -----------------
 ## ２. 佇列應用
+
+## ３. 環狀佇列
+* **變革** : 為了[減少當**Rear == MAX-1 && Front != -1**時搬動整個佇列]()，改用環狀佇列取代之
+
+* **３個佇列變化** :
+1. [Double-Ended Queue,Dequeue，**雙向佇列(兩邊皆可刪除，增加)**]()
+    
+2. [Input-Restricted Dequeue，兩邊皆可刪除但**只能由一邊插入**]()
+
+3. [Output-Restricted Dequeue，兩邊皆可插入但**只能由一邊刪除**]()
+
+* **３個實作方法**
+* **全域變數宣告** : 
+```c
+const int N = 100;
+int q[N];
+int front, rear;
+```
+1. [**基本**環狀佇列時作法]() : 陣列大小N，做多只能放N-1，每次刪除，增加時間O(N)
+* **初始** : 
+```c
+void CreateQ(){
+  front = rear = N - 1;   
+}
+```
+* **檢查全滿或全空**
+```c
+int IsQueueEmpty(){ if(front == rear) return 1}
+
+int IsQueueFull(){ if ((rear+1)%N == front) return 1 ;}
+```
+    1. 插入Enqueue
+```c
+void Enqueue(int d){
+   if(IsQFull)
+      return -1
+   
+   rear = (rear + 1)%N;
+   q[rear] = d
+}
+```
+    2. 刪除Dequeue
+```c
+void Dequeue(){
+   if(IsQEmpty)
+     return -1;
+   front = (front+1)%N;
+   return q[front];
+}
+```
