@@ -104,6 +104,6 @@ int  QueueMove(){
    for(i = front + 1; i <= rear; i++)
         q[i - front - 1] = q[i]; // 由後往前移動
    rear = rear - front -1; // 移動完rear的位置；rear = 9, front = 5, [0~4]空著，["6"~9]使用中
-   front = -1; // 移動完front回到+1 !!!!!
+   front = -1; // 移動完front回到-1 !!!!!
 }
 ```
