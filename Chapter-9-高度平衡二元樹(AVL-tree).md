@@ -2,7 +2,7 @@
 ### 1. 定義[滿足條件，需求，甚至解釋什麼是AVL-Tree都TMD指同一件事]()
 1. [可以是一棵**空的二元搜尋樹Ｔ**]()
 
-2. 若Ｔ為非空的[二元搜尋樹](https://github.com/Ian-Liu-1990/Data-Structure/wiki/Chapter-7-%E4%BA%8C%E5%85%83%E6%90%9C%E5%B0%8B%E6%A8%B9#%E4%BA%8C%E5%85%83%E6%90%9C%E5%B0%8B%E6%A8%B9)，且其左，右子樹分別為ＴL和ＴR，若滿足
+2. 若Ｔ為非空的[二元搜尋樹](https://github.com/Ian-Liu-1990/Data-Structure/wiki/Chapter-7-%E4%BA%8C%E5%85%83%E6%90%9C%E5%B0%8B%E6%A8%B9#%E4%BA%8C%E5%85%83%E6%90%9C%E5%B0%8B%E6%A8%B9)，且其每個節點的左，右子樹分別為ＴL和ＴR，若滿足
    1. [ＴL與ＴR必須皆同時為高度平衡二元搜尋樹]()
    2. [|ｈL-ｈR| <= 1]()，其中ｈL與ｈR分別為ＴL與ＴR的高度
 
