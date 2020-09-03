@@ -27,6 +27,6 @@
 |算法		|平均	|最差|
 |:-------------:|:------:|:-----:|
 |空間		|O(n)	|O(n)|
-|搜尋		|O(log n)	|O(log n)|
-|插入		|O(log n)	|O(log n)|
-|刪除		|O(log n)	|O(log n)|
+|搜尋		|O(log n)	|O(log n；Base : M 路)|
+|插入		|O(log n)	|O(log n；Base : M 路)|
+|刪除		|O(log n)	|O(log n；Base : M 路)|
