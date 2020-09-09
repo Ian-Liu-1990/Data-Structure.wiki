@@ -62,7 +62,7 @@ int pop(int a[])
      return temp;
    }
    
-   temp = a[sp];
+   temp = a[sp]; // pop表示位置有值"與queue不同"，需要先取值，才能指標向下!!!
    sp = sp -1;
    return temp;
 }
