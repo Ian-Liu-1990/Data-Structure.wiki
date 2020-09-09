@@ -50,7 +50,7 @@ int Enqueue(int d){
 }
 ```
 
-4. 刪除Dequeue
+4. 刪除Dequeue : [**Front**指向的位置**是空的**]()
 ```c
 int Dequeue(){
    if(IsQEmpty){
@@ -61,15 +61,15 @@ int Dequeue(){
 }
 ```
 
-5. Queue向前移動
+5. Queue向前移動 : [**Front**指向的位置**是空的**]()
 ```c
 int  QueueMove(){
    int i;
    if(front ==-1)
       return -1 // 全滿，無法移動
-   for(i = front; i <= rear; i++)
-        q[i - front ] = q[i]; // 由後往前移動
-   rear = rear - front; // 移動完rear的位置；rear = 9, front = 5, [0~4]空著，["6"~9]使用中
+   for(i = front + 1; i <= rear; i++)
+        q[i - front - 1 ] = q[i]; // 由後往前移動
+   rear = rear - front - 1; // 移動完rear的位置；rear = 9, front = 5, [0~4]空著，["6"~9]使用中
    front = -1; // 移動完front回到-1 !!!!!
 }
 ```
