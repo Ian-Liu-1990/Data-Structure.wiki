@@ -10,13 +10,12 @@
 3. [**Rear != Max - 1**]() : [Front不管指向哪裡，**Rear之後都還有空位，還可以向後增加**]()
 
 * [**全域變數**]()宣告 : 
+1. 初始化，[**全域變數**]()宣告 : 
 ```c
 const int N = 100
 int q[N];
 int front, rear;
-```
-1. 初始化
-```c
+
 void CreatQ(){
    front = rear = -1;
 }
