@@ -63,7 +63,7 @@ int Dequeue(){
      front = rear = -1;
      return -1;
    }
-   return q[++front] 
+   return q[++front] // front表示位置沒有值，需要先向前才能Dequeue有值!!!
 }
 ```
 
@@ -127,7 +127,7 @@ void Enqueue(int d){
 void Dequeue(){
    if(IsQEmpty)
      return -1;
-   front = (front+1)%N;
+   front = (front+1)%N; // front表示位置沒有值，需要先向前才能Dequeue有值!!!
    return q[front];
 }
 ```
