@@ -58,21 +58,34 @@
 ### Ｇ. 二元樹的追蹤
 * 中序:左子樹->樹根->右子樹
 ```C
-void inorder(Node_type *node){
+void inorder(Node_type *tree){
     if( tree != Null){
        inorder(tree->Llink);
-       preintf("%d", tree->data);
+       printf("%d", tree->data);
        inorder(tree->RLink);
     }
 }
 ```
 * 前序:樹根->左子樹->右子樹
 ```C
-code
+void preorder(Node_type *tree){
+    if(tree != null){
+    printf("%d", tree->data);
+    preorder(tree->Llink);
+    preorder(tree->Rlink);
+    }
+}
 ```
 * 後序:左子樹->右子樹->樹根
 ```C
-code
+void postorder(Node_type *tree)
+{
+    if(tree != Null){
+    postorder(tree->Llink);
+    postorder(tree->Rlink);
+    printf("%d", tree->data);
+   }
+}
 ```
 
 ### Ｈ. 引線二元樹
