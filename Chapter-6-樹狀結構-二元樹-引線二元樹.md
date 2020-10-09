@@ -58,7 +58,13 @@
 ### Ｇ. 二元樹的追蹤
 * 中序:左子樹->樹根->右子樹
 ```C
-code
+void inorder(Node_type *node){
+    if( tree != Null){
+       inorder(tree->Llink);
+       preintf("%d", tree->data);
+       inorder(tree->RLink);
+    }
+}
 ```
 * 前序:樹根->左子樹->右子樹
 ```C
