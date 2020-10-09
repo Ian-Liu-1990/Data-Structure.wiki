@@ -74,7 +74,7 @@
 2. **由下往上調整**，直至到Root
 3. 只會調整插入的某一棵子樹，不會影響並調整另一棵子樹
 ```c
-void Insert(Type_Heap heap[], data x, int &n){
+void InsertHeap(Type_Heap heap[], data x, int &n){
     int i;
     heap[i = ++n] = data; // 加入最後項
 
@@ -93,6 +93,22 @@ void Insert(Type_Heap heap[], data x, int &n){
 1. 將堆積樹最後一個節點即陣列最後一個與根節點互換，[泛論只要刪除節點，就拿堆積樹最後一個Node根他換]
 2. 輸出最後一個節點(即最大)
 3. 將根節點**由上往下調整**，只會調整某一棵子樹，不會影響並調整另一棵子樹
+```c
+void deleteHeap(data_type heap[], data &x, int &n){
+  int i, j;
+  if (n==0)
+    return ;
+  
+  x = heap[1]; // 將根即最大值填入X
+  heap[1] = heap[n--]; // 根改由最後一項填入
+  i = 1; // 根位置
+  j = 2; // 根的左子
+  while( j <= n){
+   if(j < n)
+     
+  }
+}
+```
 
 ## 最大-最小堆積或最小-最大堆積
 * **狀況一-插入** : **[需搭配程式碼(阿強)]**
