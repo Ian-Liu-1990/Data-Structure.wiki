@@ -73,7 +73,19 @@
 2. **由下往上調整**，直至到Root
 3. 只會調整插入的某一棵子樹，不會影響並調整另一棵子樹
 ```c
+void Insert(Type_Heap heap[], data x, int &n){
+    int i;
+    heap[i = ++n] = data; // 加入最後項
 
+    while( i != 1){ // 開始往Root位置heap[1]調整
+    if(heap[i] <= heap[i/2]) // 這是MAX heap;父節點>=子節點
+      i = 1; // 不用調整
+    else{
+      swap(heap[i], heap[i/2]()); // 最後節點和父節點互換
+      i /= 2;  // i來到父節點所在位置!!!
+    }
+ }
+}
 ```
 
 * **狀況三-刪除** : **[需搭配程式碼(阿強)]**
