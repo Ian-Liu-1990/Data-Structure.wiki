@@ -103,9 +103,18 @@ void deleteHeap(data_type heap[], data &x, int &n){
   heap[1] = heap[n--]; // 根改由最後一項填入
   i = 1; // 根位置
   j = 2; // 根的左子
-  while( j <= n){
+  while( j <= n){ // 直到陣列最大元素
    if(j < n)
+     if(heap[j] < heap[ j + 1]) //左子小於右子
+        j++;  // j由左子位置跳到右子位置; 否則不用換; 簡而言之，代表所在位置的值是左右節點中最大
      
+     if(heap[i] >= heap[j]) // 父節點與最大值作比較
+        j = n+1; // 若父比較大則直接將j 設為n+1跳出迴圈
+     else{
+         swap(heap[i], heap[j]) // 父與最大值互換位置
+         i = j;  // i到新位置，也就是原本最大值位置
+         j = 2*j; // 父的左子位置
+      } 
   }
 }
 ```
